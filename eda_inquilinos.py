@@ -45,3 +45,22 @@ plt.legend()
 plt.tight_layout()
 plt.savefig(FIGURAS / "edad_histograma.png", dpi=150)
 plt.close()
+
+# Pregunta 21: Renta mediana según nivel educativo
+orden_niveles = ["primaria", "secundaria", "universitaria"]
+med_nivel = datos.groupby("nivel_educativo")["presupuesto_renta"].median().reindex(orden_niveles)
+print("\nPregunta 21 - Presupuesto mediano de renta por nivel educativo:")
+for niv, val in med_nivel.items():
+    print(f"  {niv}: ${val:,.0f}")
+
+plt.figure(figsize=(7, 4))
+barras = plt.bar(med_nivel.index, med_nivel.values, color=["#6C91BF", "#2E86AB", "#1D4E89"])
+plt.title("Pregunta 21: Renta mediana por nivel educativo")
+plt.xlabel("Nivel educativo")
+plt.ylabel("Presupuesto mediano (MXN/mes)")
+for b, val in zip(barras, med_nivel.values):
+    plt.text(b.get_x() + b.get_width() / 2, val + 180, f"${val:,.0f}", ha="center", va="bottom", fontsize=10)
+plt.ylim(0, med_nivel.max() * 1.18)
+plt.tight_layout()
+plt.savefig(FIGURAS / "p21.png", dpi=150)
+plt.close()
